@@ -16,3 +16,10 @@ class RegisterRequest(BaseModel):
         if not any(ch.isdigit() for ch in value):
             raise ValueError("Password must contain at least one number")
         return value
+
+
+class LoginRequest(BaseModel):
+    """Data the login endpoint accepts (SRS FR-2)."""
+
+    email: EmailStr
+    password: str = Field(min_length=1, max_length=128)

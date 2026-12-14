@@ -25,3 +25,13 @@ class UserRepository:
         self.db.commit()
         self.db.refresh(user)
         return user
+
+    def get_by_id(self, user_id) -> User | None:
+        """Find a user by id."""
+        return self.db.get(User, user_id)
+
+    def save(self, user: User) -> User:
+        """Save changes made to a user."""
+        self.db.commit()
+        self.db.refresh(user)
+        return user
