@@ -5,7 +5,7 @@ from sqlalchemy import engine_from_config, pool
 
 from app.config import settings
 from app.database import Base
-from app.models import user  # noqa: F401  (imported so Alembic sees the table)
+from app.models import user, file_upload, etl_run, sales_record  # noqa: F401
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.database_url)
