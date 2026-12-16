@@ -55,3 +55,14 @@ def test_lockout_after_three_failures():
         client.post("/auth/login", json={"email": email, "password": "Wrong123"})
     r = client.post("/auth/login", json={"email": email, "password": "Test1234"})
     assert r.status_code == 423
+
+def test_me_requires_login_and_works_after_login():
+    client.cookies.clear()  # forget cookies left over from earlier tests
+    assert client.get("/auth/me").status_code == 401  # no cookie yet
+    email = new_email()
+    register(email)
+    client.post("/auth/login", json={"email": email, "password": "Test1234"})
+    r = client.get("/auth/me")  # the test client keeps the new cookie
+    assert r.status_code == 200 and r.json()["email"] == email
+    client.cookies.clear()
+    assert client.get("/auth/me").status_code == 401  # logged out again

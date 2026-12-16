@@ -5,7 +5,8 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.database import get_db
-from app.models.user import utcnow
+from app.dependencies import get_current_user
+from app.models.user import User, utcnow
 from app.repositories.user_repository import UserRepository
 from app.schemas.auth import LoginRequest, RegisterRequest
 from app.security import create_access_token, hash_password, verify_password
@@ -79,3 +80,9 @@ def login(data: LoginRequest, response: Response, db: Session = Depends(get_db))
         max_age=settings.jwt_expire_hours * 3600,
     )
     return {"message": "Login successful", "business_name": user.business_name}
+
+
+@router.get("/me")
+def me(current_user: User = Depends(get_current_user)):
+    """Who is logged in? Used to check the cookie and by the web pages later."""
+    return {"business_name": current_user.business_name, "email": current_user.email}
