@@ -4,6 +4,7 @@ from decimal import Decimal
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.models.etl_run import ETLRun
 from app.models.file_upload import FileUpload
 
 
@@ -42,3 +43,7 @@ class UploadRepository:
                 .order_by(FileUpload.uploaded_at.desc())
             )
         )
+
+    def get_etl_run(self, upload_id: uuid.UUID) -> ETLRun | None:
+        """The cleaning record of an upload (call only after checking the owner)."""
+        return self.db.scalar(select(ETLRun).where(ETLRun.upload_id == upload_id))
