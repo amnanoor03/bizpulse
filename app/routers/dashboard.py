@@ -20,3 +20,14 @@ def kpis(
 ):
     """FR-5: the four KPI cards for the logged-in user (optional date filter)."""
     return DashboardService(db).calculate_kpis(current_user.user_id, start, end)
+
+
+@router.get("/charts")
+def charts(
+    start: date | None = None,
+    end: date | None = None,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """FR-5: data for the revenue trend, product chart and weekday/month heatmap."""
+    return DashboardService(db).chart_data(current_user.user_id, start, end)

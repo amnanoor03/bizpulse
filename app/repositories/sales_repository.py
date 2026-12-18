@@ -51,3 +51,34 @@ class SalesRepository:
             .order_by(month)
         ).all()
         return [(r[0].date(), Decimal(r[1])) for r in rows]
+
+    def revenue_by_product(
+        self, user_id, start=None, end=None, limit: int = 10
+    ) -> list[tuple[str, Decimal, int]]:
+        """Revenue and units per product, best first."""
+        rows = self.db.execute(
+            select(
+                SalesRecord.product_name,
+                func.sum(SalesRecord.total_revenue),
+                func.sum(SalesRecord.quantity_sold),
+            )
+            .where(*self._filter(user_id, start, end))
+            .group_by(SalesRecord.product_name)
+            .order_by(func.sum(SalesRecord.total_revenue).desc())
+            .limit(limit)
+        ).all()
+        return [(r[0], Decimal(r[1]), int(r[2])) for r in rows]
+
+    def revenue_by_weekday_and_month(
+        self, user_id, start=None, end=None
+    ) -> list[tuple[date, int, Decimal]]:
+        """Revenue per (month, weekday). Weekday 1 = Monday ... 7 = Sunday."""
+        month = func.date_trunc("month", SalesRecord.sale_date)
+        weekday = func.extract("isodow", SalesRecord.sale_date)
+        rows = self.db.execute(
+            select(month, weekday, func.sum(SalesRecord.total_revenue))
+            .where(*self._filter(user_id, start, end))
+            .group_by(month, weekday)
+            .order_by(month, weekday)
+        ).all()
+        return [(r[0].date(), int(r[1]), Decimal(r[2])) for r in rows]
