@@ -11,6 +11,7 @@ from app.models.file_upload import FileUpload
 from app.models.sales_record import SalesRecord
 from app.services.etl_pipeline import ETLError, run_file
 from app.services.forecast_service import refresh_forecast
+from app.services.insight_service import refresh_insight
 
 
 def _price(value) -> Decimal:
@@ -108,6 +109,7 @@ def process_upload(upload_id: uuid.UUID, dayfirst: bool = False) -> None:
     finally:
         db.close()
 
-    # New data arrived: refresh the forecast (it handles its own errors)
+    # New data arrived: refresh the forecast, then the insight (each handles its own errors)
     if should_forecast and user_id is not None:
         refresh_forecast(user_id)
+        refresh_insight(user_id, upload_id)

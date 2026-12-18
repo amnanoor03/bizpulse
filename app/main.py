@@ -3,7 +3,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from app.routers import auth, dashboard, forecast, pages, uploads
+from app.routers import auth, dashboard, forecast, insights, pages, uploads
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -14,6 +14,7 @@ app.include_router(auth.router)
 app.include_router(uploads.router)
 app.include_router(dashboard.router)
 app.include_router(forecast.router)
+app.include_router(insights.router)
 
 
 @app.get("/health")

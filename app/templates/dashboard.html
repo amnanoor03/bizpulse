@@ -10,8 +10,8 @@
   <header class="topbar">
     <strong>BizPulse</strong>
     <span id="greeting"></span>
-      <a href="/upload" class="nav-link">Upload data</a>
-          <a href="/forecast-page" class="nav-link">Forecast</a>
+    <a href="/upload" class="nav-link">Upload data</a>
+    <a href="/forecast-page" class="nav-link">Forecast</a>
     <button type="button" id="logout" class="link-button">Log out</button>
   </header>
 
@@ -33,6 +33,12 @@
         <div class="kpi"><span class="kpi-label">Best product</span><strong id="kpi-top">-</strong></div>
         <div class="kpi"><span class="kpi-label">Monthly growth</span><strong id="kpi-growth">-</strong></div>
         <div class="kpi"><span class="kpi-label">Average order value</span><strong id="kpi-avg">-</strong></div>
+      </div>
+
+      <div class="panel insight">
+        <h2>Business insight</h2>
+        <p id="insight-text">Loading...</p>
+        <p class="note"><span id="insight-meta"></span> <button type="button" id="insight-refresh" class="secondary small">Refresh insight</button></p>
       </div>
 
       <div class="grid">
