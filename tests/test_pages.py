@@ -29,3 +29,9 @@ def test_logout_removes_access():
     assert client.get("/auth/me").status_code == 200
     assert client.post("/auth/logout").status_code == 200
     assert client.get("/auth/me").status_code == 401
+
+def test_dashboard_page_and_script_are_served():
+    r = client.get("/dashboard")
+    assert r.status_code == 200
+    assert "Monthly revenue trend" in r.text
+    assert client.get("/static/js/dashboard.js").status_code == 200

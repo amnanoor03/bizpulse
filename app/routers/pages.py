@@ -13,3 +13,9 @@ TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
 def login_page():
     """Screens 1 and 2 of the SDD: login and registration."""
     return FileResponse(TEMPLATES / "login.html")
+
+
+@router.get("/dashboard")
+def dashboard_page():
+    """Screen 3 of the SDD: the dashboard (its data comes from the protected API)."""
+    return FileResponse(TEMPLATES / "dashboard.html")

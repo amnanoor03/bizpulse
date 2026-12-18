@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BizPulse - Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>BizPulse</strong>
+    <span id="greeting"></span>
+    <button type="button" id="logout" class="link-button">Log out</button>
+  </header>
+
+  <main class="page">
+    <section class="filters">
+      <label for="start">From</label>
+      <input id="start" type="date">
+      <label for="end">To</label>
+      <input id="end" type="date">
+      <button type="button" id="apply" class="primary small">Apply</button>
+      <button type="button" id="clear" class="secondary small">Clear</button>
+    </section>
+
+    <div id="message" class="message" role="alert"></div>
+
+    <section id="content" hidden>
+      <div class="kpis">
+        <div class="kpi"><span class="kpi-label">Total revenue</span><strong id="kpi-total">-</strong></div>
+        <div class="kpi"><span class="kpi-label">Best product</span><strong id="kpi-top">-</strong></div>
+        <div class="kpi"><span class="kpi-label">Monthly growth</span><strong id="kpi-growth">-</strong></div>
+        <div class="kpi"><span class="kpi-label">Average order value</span><strong id="kpi-avg">-</strong></div>
+      </div>
+
+      <div class="grid">
+        <div class="panel"><h2>Monthly revenue trend</h2><div id="chart-trend"></div></div>
+        <div class="panel"><h2>Product performance</h2><div id="chart-products"></div></div>
+      </div>
+      <div class="panel"><h2>Sales heatmap (weekday by month)</h2><div id="chart-heatmap"></div></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

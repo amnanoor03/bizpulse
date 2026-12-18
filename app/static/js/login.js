@@ -45,8 +45,7 @@ loginForm.addEventListener("submit", async (event) => {
     password: document.getElementById("login-password").value,
   });
   if (ok) {
-    // The dashboard page is added in the next step
-    showMessage("Login successful. Welcome, " + data.business_name + ".", false);
+       window.location.href = "/dashboard";
   } else {
     showMessage(errorText(data), true);
   }
