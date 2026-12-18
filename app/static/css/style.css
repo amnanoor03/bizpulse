@@ -107,3 +107,6 @@ table.simple th { color: var(--navy); }
 .status-completed { color: var(--green); font-weight: 600; }
 .status-failed { color: var(--red); font-weight: 600; }
 #result-list { margin: 8px 0 0; padding-left: 20px; }
+
+/* Message boxes only as wide as their text */
+.message.ok, .message.error { display: block; width: fit-content; max-width: 100%; }
