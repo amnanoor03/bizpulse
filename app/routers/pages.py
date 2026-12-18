@@ -19,3 +19,9 @@ def login_page():
 def dashboard_page():
     """Screen 3 of the SDD: the dashboard (its data comes from the protected API)."""
     return FileResponse(TEMPLATES / "dashboard.html")
+
+
+@router.get("/upload")
+def upload_page():
+    """Screen 4 of the SDD: upload sales data."""
+    return FileResponse(TEMPLATES / "upload.html")

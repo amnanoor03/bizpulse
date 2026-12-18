@@ -2,7 +2,16 @@ import uuid
 from decimal import Decimal
 from pathlib import Path
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, UploadFile, status
+from fastapi import (
+    APIRouter,
+    BackgroundTasks,
+    Depends,
+    Form,
+    HTTPException,
+    Response,
+    UploadFile,
+    status,
+)
 from sqlalchemy.orm import Session
 
 from app.config import settings
@@ -10,6 +19,7 @@ from app.database import get_db
 from app.dependencies import get_current_user
 from app.models.user import User
 from app.repositories.upload_repository import UploadRepository
+from app.services.etl_pipeline import REQUIRED_COLUMNS
 from app.services.upload_processor import process_upload
 
 router = APIRouter(prefix="/uploads", tags=["uploads"])
@@ -22,6 +32,7 @@ MAX_SIZE_BYTES = 10 * 1024 * 1024  # 10 MB (SRS CO-7 / BR-3)
 async def upload_file(
     file: UploadFile,
     background_tasks: BackgroundTasks,
+    dayfirst: bool = Form(False),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -49,8 +60,20 @@ async def upload_file(
         file_path=str(stored_path),
         size_mb=round(size_mb, 2),
     )
-    background_tasks.add_task(process_upload, upload.upload_id)  # runs after the response
+    # dayfirst: the owner says whether 03/04/2026 means 3 April (day first) or 4 March
+    background_tasks.add_task(process_upload, upload.upload_id, dayfirst)
     return {"upload_id": str(upload.upload_id), "status": upload.upload_status}
+
+
+@router.get("/template")
+def download_template(current_user: User = Depends(get_current_user)):
+    """A CSV with the five required columns and one example row (SDD endpoint table)."""
+    text = ",".join(REQUIRED_COLUMNS) + "\n2026-01-01,Example Product,2,100,200\n"
+    return Response(
+        content=text,
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="bizpulse_template.csv"'},
+    )
 
 
 @router.get("/{upload_id}/status")

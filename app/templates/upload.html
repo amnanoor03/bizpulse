@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BizPulse - Upload data</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>BizPulse</strong>
+    <span id="greeting"></span>
+    <a href="/dashboard" class="nav-link">Dashboard</a>
+    <button type="button" id="logout" class="link-button">Log out</button>
+  </header>
+
+  <main class="page">
+    <section class="panel">
+      <h2>Upload sales data</h2>
+      <p>
+        Choose a .csv or .xlsx file (maximum 10 MB) with these columns:
+        <strong>Date, Product Name, Quantity Sold, Unit Price, Total Revenue</strong>.
+        <a href="/uploads/template">Download a template</a>
+      </p>
+
+      <input id="file" type="file" accept=".csv,.xlsx">
+      <label class="inline">
+        <input id="dayfirst" type="checkbox">
+        Dates are written day first (for example 03/04/2026 means 3 April)
+      </label>
+      <button type="button" id="upload" class="primary small">Upload</button>
+
+      <div id="message" class="message" role="alert"></div>
+
+      <div id="result" hidden>
+        <strong>What was done to your file</strong>
+        <ul id="result-list"></ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Previous uploads</h2>
+      <table id="history" class="simple">
+        <thead><tr><th>File</th><th>Status</th><th>Uploaded (UTC)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/static/js/upload.js"></script>
+</body>
+</html>

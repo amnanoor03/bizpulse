@@ -93,3 +93,17 @@ button.secondary { background: #fff; border: 1px solid var(--border); border-rad
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-bottom: 12px; }
 .panel { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
 .panel h2 { margin: 0 0 8px; font-size: 16px; color: var(--navy); }
+
+/* Upload page */
+.nav-link { color: #fff; text-decoration: none; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 8px; }
+.nav-link:hover { background: rgba(255, 255, 255, 0.15); }
+input[type="checkbox"] { width: auto; margin-right: 8px; }
+input[type="file"] { margin: 8px 0; }
+label.inline { display: block; font-weight: normal; margin: 8px 0 12px; }
+.page .panel { margin-bottom: 16px; }
+table.simple { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.simple th, table.simple td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+table.simple th { color: var(--navy); }
+.status-completed { color: var(--green); font-weight: 600; }
+.status-failed { color: var(--red); font-weight: 600; }
+#result-list { margin: 8px 0 0; padding-left: 20px; }
