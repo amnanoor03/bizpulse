@@ -84,6 +84,7 @@ function showCharts(c) {
       y: c.heatmap.weekdays,
       type: "heatmap",
       colorscale: "Blues",
+      reversescale: true,
     }],
     { margin: { t: 10, r: 10, b: 40, l: 60 }, yaxis: { autorange: "reversed" } },
     config
