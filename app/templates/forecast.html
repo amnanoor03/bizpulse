@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BizPulse - Sales forecast</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>BizPulse</strong>
+    <span id="greeting"></span>
+    <a href="/dashboard" class="nav-link">Dashboard</a>
+    <a href="/upload" class="nav-link">Upload data</a>
+    <button type="button" id="logout" class="link-button">Log out</button>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">Sales forecast: next 30 days</h1>
+
+    <div id="message" class="message" role="alert"></div>
+
+    <section id="content" hidden>
+      <div class="kpis">
+        <div class="kpi"><span class="kpi-label">Model used</span><strong id="f-model">-</strong></div>
+        <div class="kpi"><span class="kpi-label">Backtest accuracy</span><strong id="f-accuracy">-</strong><small id="f-baseline"></small></div>
+        <div class="kpi"><span class="kpi-label">Expected revenue, next 30 days</span><strong id="f-total">-</strong></div>
+        <div class="kpi"><span class="kpi-label">Peak day</span><strong id="f-peak">-</strong></div>
+      </div>
+
+      <div class="panel">
+        <h2>Revenue: history and forecast</h2>
+        <div id="chart-forecast"></div>
+        <p class="note" id="f-note"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="/static/js/forecast.js"></script>
+</body>
+</html>

@@ -25,3 +25,9 @@ def dashboard_page():
 def upload_page():
     """Screen 4 of the SDD: upload sales data."""
     return FileResponse(TEMPLATES / "upload.html")
+
+
+@router.get("/forecast-page")
+def forecast_page():
+    """Screen 6 of the SDD: the sales forecast."""
+    return FileResponse(TEMPLATES / "forecast.html")

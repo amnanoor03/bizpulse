@@ -110,3 +110,8 @@ table.simple th { color: var(--navy); }
 
 /* Message boxes only as wide as their text */
 .message.ok, .message.error { display: block; width: fit-content; max-width: 100%; }
+
+/* Forecast page */
+.page-title { margin: 0 0 16px; color: var(--navy); font-size: 22px; }
+.kpi small { display: block; margin-top: 4px; color: #64748B; font-size: 13px; }
+.note { margin: 8px 0 0; color: #64748B; font-size: 13px; }
