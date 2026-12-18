@@ -91,6 +91,21 @@ function showCharts(c) {
   );
 }
 
+async function loadInsight() {
+  const text = document.getElementById("insight-text");
+  const meta = document.getElementById("insight-meta");
+  const insight = await getJson("/insights/latest");
+  if (!insight.has_insight) {
+    text.textContent = insight.message;
+    meta.textContent = "";
+    return;
+  }
+  text.textContent = insight.text; // textContent, never innerHTML
+  meta.textContent =
+    "Written by rules (" + insight.model_used + "), " +
+    insight.generated_at.replace("T", " ").slice(0, 16) + " UTC.";
+}
+
 async function load() {
   messageBox.className = "message";
   const query = currentQuery();
@@ -107,6 +122,7 @@ async function load() {
   content.hidden = false; // show before drawing, so Plotly can measure the space
   showKpis(kpis);
   showCharts(charts);
+  loadInsight().catch(() => {});
 }
 
 async function init() {
@@ -126,6 +142,20 @@ document.getElementById("clear").addEventListener("click", () => {
 document.getElementById("logout").addEventListener("click", async () => {
   await fetch("/auth/logout", { method: "POST" });
   window.location.href = "/";
+});
+
+document.getElementById("insight-refresh").addEventListener("click", async () => {
+  const button = document.getElementById("insight-refresh");
+  button.disabled = true;
+  document.getElementById("insight-text").textContent = "Updating (a few seconds)...";
+  try {
+    await fetch("/insights/refresh", { method: "POST" });
+    await loadInsight();
+  } catch (error) {
+    document.getElementById("insight-text").textContent = "Could not update the insight.";
+  } finally {
+    button.disabled = false;
+  }
 });
 
 init().catch((error) => {
