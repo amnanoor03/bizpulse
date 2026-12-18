@@ -1,0 +1,15 @@
+from pathlib import Path
+
+from fastapi import APIRouter
+from fastapi.responses import FileResponse
+
+# The pages are not part of the API reference, so they are hidden from /docs
+router = APIRouter(include_in_schema=False)
+
+TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
+
+
+@router.get("/")
+def login_page():
+    """Screens 1 and 2 of the SDD: login and registration."""
+    return FileResponse(TEMPLATES / "login.html")

@@ -1,8 +1,15 @@
-from fastapi import FastAPI
+from pathlib import Path
 
-from app.routers import auth, dashboard, uploads
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+
+from app.routers import auth, dashboard, pages, uploads
+
+BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(title="BizPulse", version="1.1")
+app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
+app.include_router(pages.router)
 app.include_router(auth.router)
 app.include_router(uploads.router)
 app.include_router(dashboard.router)

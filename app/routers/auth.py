@@ -86,3 +86,10 @@ def login(data: LoginRequest, response: Response, db: Session = Depends(get_db))
 def me(current_user: User = Depends(get_current_user)):
     """Who is logged in? Used to check the cookie and by the web pages later."""
     return {"business_name": current_user.business_name, "email": current_user.email}
+
+
+@router.post("/logout")
+def logout(response: Response, current_user: User = Depends(get_current_user)):
+    """Clear the login cookie (SDD endpoint table)."""
+    response.delete_cookie("access_token")
+    return {"message": "Logged out"}
