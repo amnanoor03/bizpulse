@@ -10,6 +10,7 @@ from app.models.etl_run import ETLRun
 from app.models.file_upload import FileUpload
 from app.models.sales_record import SalesRecord
 from app.services.etl_pipeline import ETLError, run_file
+from app.services.forecast_service import refresh_forecast
 
 
 def _price(value) -> Decimal:
@@ -20,13 +21,17 @@ def process_upload(upload_id: uuid.UUID, dayfirst: bool = False) -> None:
     """Clean one uploaded file and load it into sales_data (SRS FR-4).
 
     Runs after the upload response was sent, with its own database session.
+    When new rows were added, the user's forecast is refreshed at the very end.
     """
     db = SessionLocal()
     started = time.perf_counter()
+    user_id = None
+    should_forecast = False
     try:
         upload = db.get(FileUpload, upload_id)
         if upload is None:
             return
+        user_id = upload.user_id
         upload.upload_status = "processing"
         db.commit()
 
@@ -85,6 +90,7 @@ def process_upload(upload_id: uuid.UUID, dayfirst: bool = False) -> None:
             )
             upload.upload_status = "completed"
             db.commit()  # rows, counters and status are saved together
+            should_forecast = len(records) > 0
 
         except Exception as exc:  # any failure: keep the file, record the reason
             db.rollback()
@@ -101,3 +107,7 @@ def process_upload(upload_id: uuid.UUID, dayfirst: bool = False) -> None:
             db.commit()
     finally:
         db.close()
+
+    # New data arrived: refresh the forecast (it handles its own errors)
+    if should_forecast and user_id is not None:
+        refresh_forecast(user_id)
