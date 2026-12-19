@@ -78,6 +78,7 @@ def trend_chart(monthly: list[dict]) -> io.BytesIO:
     step = max(1, len(months) // 8)
     ax.set_xticks(positions[::step])
     ax.set_xticklabels(months[::step])
+    ax.tick_params(axis="x", labelrotation=30)
     ax.yaxis.set_major_formatter(FuncFormatter(_short_money))
     ax.set_ylabel("PKR per month")
     ax.set_ylim(bottom=0)
@@ -118,7 +119,7 @@ def forecast_chart(forecast: dict) -> io.BytesIO:
     ax.set_ylabel("PKR per day")
     ax.set_ylim(bottom=0)
     ax.tick_params(axis="x", labelrotation=30)
-    ax.legend(loc="upper left", fontsize=8, frameon=False)
+    ax.legend(loc="lower left", fontsize=8, frameon=False, ncol=3)
     return _png(fig)
 
 
