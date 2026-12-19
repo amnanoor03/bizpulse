@@ -31,3 +31,9 @@ def upload_page():
 def forecast_page():
     """Screen 6 of the SDD: the sales forecast."""
     return FileResponse(TEMPLATES / "forecast.html")
+
+
+@router.get("/reports-page")
+def reports_page():
+    """Screen 7 of the SDD: reports."""
+    return FileResponse(TEMPLATES / "reports.html")
