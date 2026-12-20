@@ -31,8 +31,9 @@ def register(data: RegisterRequest, db: Session = Depends(get_db)):
         password_hash=hash_password(data.password),
     )
 
-    # Development mode: no email service yet, so the account is verified at once.
-    if settings.app_env == "development":
+    # No email service yet, so accounts are verified at once.
+    # Set AUTO_VERIFY_ACCOUNTS=false when a real verification email exists.
+    if settings.auto_verify_accounts:
         user.is_verified = True
         db.commit()
 
@@ -76,7 +77,7 @@ def login(data: LoginRequest, response: Response, db: Session = Depends(get_db))
         value=token,
         httponly=True,
         samesite="lax",
-        secure=settings.app_env != "development",  # Secure cookie needs HTTPS
+        secure=settings.cookie_secure,  # true on a host that serves HTTPS
         max_age=settings.jwt_expire_hours * 3600,
     )
     return {"message": "Login successful", "business_name": user.business_name}
