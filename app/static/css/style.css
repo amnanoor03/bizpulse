@@ -134,3 +134,5 @@ input:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
 .login-shell .card h1::after { margin: 8px 0 0; }
 .form-sub { margin: 6px 0 20px; color: #64748B; }
 @media (max-width: 720px) { .login-shell { flex-direction: column; } .login-brand { width: auto; padding: 24px; } }
+.page a { color: var(--navy); font-weight: 600; }
+.page a:hover { color: var(--amber); }
