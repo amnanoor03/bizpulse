@@ -93,4 +93,71 @@ function showCharts(c) {
 
 async function loadInsight() {
   const text = document.getElementById("insight-text");
-  const meta = document.getElementById("insight-me
+  const meta = document.getElementById("insight-meta");
+  const insight = await getJson("/insights/latest");
+  if (!insight.has_insight) {
+    text.textContent = insight.message;
+    meta.textContent = "";
+    return;
+  }
+  text.textContent = insight.text; // textContent, never innerHTML
+  meta.textContent =
+    "Written by rules (" + insight.model_used + "), " +
+    insight.generated_at.replace("T", " ").slice(0, 16) + " UTC.";
+}
+
+async function load() {
+  messageBox.className = "message";
+  const query = currentQuery();
+  const [kpis, charts] = await Promise.all([
+    getJson("/dashboard/kpis" + query),
+    getJson("/dashboard/charts" + query),
+  ]);
+
+  if (!kpis.has_data) {
+    content.hidden = true;
+    showMessage("No sales data for this period yet. Upload a sales file to see your dashboard.", false);
+    return;
+  }
+  content.hidden = false; // show before drawing, so Plotly can measure the space
+  showKpis(kpis);
+  showCharts(charts);
+  loadInsight().catch(() => {});
+}
+
+async function init() {
+  const me = await getJson("/auth/me");
+  document.getElementById("greeting").textContent = "Welcome, " + me.business_name;
+  await load();
+}
+
+document.getElementById("apply").addEventListener("click", () => {
+  load().catch(() => showMessage("Could not load the dashboard.", true));
+});
+document.getElementById("clear").addEventListener("click", () => {
+  document.getElementById("start").value = "";
+  document.getElementById("end").value = "";
+  load().catch(() => showMessage("Could not load the dashboard.", true));
+});
+document.getElementById("logout").addEventListener("click", async () => {
+  await fetch("/auth/logout", { method: "POST" });
+  window.location.href = "/";
+});
+
+document.getElementById("insight-refresh").addEventListener("click", async () => {
+  const button = document.getElementById("insight-refresh");
+  button.disabled = true;
+  document.getElementById("insight-text").textContent = "Updating (a few seconds)...";
+  try {
+    await fetch("/insights/refresh", { method: "POST" });
+    await loadInsight();
+  } catch (error) {
+    document.getElementById("insight-text").textContent = "Could not update the insight.";
+  } finally {
+    button.disabled = false;
+  }
+});
+
+init().catch((error) => {
+  if (error.message !== "not signed in") showMessage("Could not load the dashboard.", true);
+});
