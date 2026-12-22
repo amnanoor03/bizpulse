@@ -50,7 +50,7 @@ function showChart(f) {
       x: fDates.concat(fDates.slice().reverse()),
       y: f.forecast.map((p) => p.upper).concat(f.forecast.map((p) => p.lower).reverse()),
       fill: "toself",
-      fillcolor: "rgba(234, 122, 26, 0.18)",
+      fillcolor: "rgba(245, 158, 11, 0.18)",
       line: { color: "transparent" },
       hoverinfo: "skip",
       name: "Likely range",
@@ -61,7 +61,7 @@ function showChart(f) {
       y: f.history.map((p) => p.revenue),
       type: "scatter",
       mode: "lines",
-      line: { color: "#2E75B6" },
+      line: { color: "#0F766E" },
       name: "History",
     },
     {
@@ -69,7 +69,7 @@ function showChart(f) {
       y: bridge(f.forecast.map((p) => p.predicted)),
       type: "scatter",
       mode: "lines",
-      line: { color: "#EA7A1A", dash: "dash" },
+      line: { color: "#F59E0B", dash: "dash" },
       name: "Forecast",
     },
   ];
