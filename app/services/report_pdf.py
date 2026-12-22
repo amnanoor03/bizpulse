@@ -20,12 +20,12 @@ from reportlab.platypus import (
     TableStyle,
 )
 
-NAVY = "#1F4E79"
-BLUE = "#2E75B6"
-ORANGE = "#EA7A1A"
+NAVY = "#0F766E"
+BLUE = "#0F766E"
+ORANGE = "#F59E0B"
 GREY = "#64748B"
-LIGHT = "#EAF1F8"
-BORDER = "#8FAADC"
+LIGHT = "#F0FDFA"
+BORDER = "#5EEAD4"
 CHART_SIZE = (8, 3.4)  # inches; shown 16.5 cm wide
 
 
