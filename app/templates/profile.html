@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BizPulse - Profile</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="/static/img/logo.svg" alt="BizPulse" class="brand-logo">
+    <span id="greeting"></span>
+    <a href="/dashboard" class="nav-link">Dashboard</a>
+    <a href="/upload" class="nav-link">Upload data</a>
+    <a href="/forecast-page" class="nav-link">Forecast</a>
+    <a href="/reports-page" class="nav-link">Reports</a>
+    <a href="/activity-page" class="nav-link">Activity log</a>
+    <button type="button" id="logout" class="link-button">Log out</button>
+  </header>
+
+  <main class="page">
+    <section class="panel">
+      <h2>Your profile</h2>
+      <p>Email: <strong id="email"></strong></p>
+      <div id="message" class="message" role="alert"></div>
+      <form id="name-form">
+        <label for="business_name">Business name</label>
+        <input id="business_name" type="text" maxlength="255" required>
+        <button type="submit">Save name</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Change password</h2>
+      <form id="password-form">
+        <label for="current_password">Current password</label>
+        <input id="current_password" type="password" autocomplete="current-password" required>
+        <label for="new_password">New password (8+ characters, at least one number)</label>
+        <input id="new_password" type="password" autocomplete="new-password" minlength="8" required>
+        <button type="submit">Change password</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Download your data</h2>
+      <p>Get all your cleaned sales data as a CSV file that opens in Excel.</p>
+      <a href="/account/export" class="nav-link" download>Download my data (CSV)</a>
+    </section>
+
+    <section class="panel">
+      <h2>Delete my account</h2>
+      <p>This permanently removes your account, sales data, forecasts, insights and reports. It cannot be undone.</p>
+      <form id="delete-form">
+        <label for="delete_password">Type your password to confirm</label>
+        <input id="delete_password" type="password" autocomplete="current-password" required>
+        <button type="submit">Delete my account</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/js/profile.js"></script>
+</body>
+</html>

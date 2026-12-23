@@ -23,3 +23,6 @@ app.include_router(activity.router)
 def health():
     """Simple check that the app is running."""
     return {"status": "ok"}
+from app.routers import profile as profile_router
+app.include_router(profile_router.router)
+

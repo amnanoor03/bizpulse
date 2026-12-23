@@ -1,10 +1,13 @@
-const messageBox = document.getElementById("message");
+﻿const messageBox = document.getElementById("message");
 
 const EVENT_LABELS = {
   file_uploaded: "File uploaded",
   data_processed: "Data processed",
   processing_failed: "Processing failed",
   report_generated: "Report generated",
+  profile_updated: "Profile updated",
+  password_changed: "Password changed",
+  data_exported: "Data exported",
 };
 
 function showMessage(text, kind) {
