@@ -154,3 +154,16 @@ input:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
 .panel form button[type="submit"]:hover { background: #0D9488; }
 #delete-form button[type="submit"] { background: #DC2626; }
 #delete-form button[type="submit"]:hover { background: #B91C1C; }
+
+/* Show / Hide password button */
+.show-password {
+  margin: 4px 0 8px;
+  padding: 4px 12px;
+  border: 1px solid #0F766E;
+  border-radius: 6px;
+  background: #fff;
+  color: #0F766E;
+  cursor: pointer;
+  font-size: 14px;
+}
+.show-password:hover { background: #CCFBF1; }
