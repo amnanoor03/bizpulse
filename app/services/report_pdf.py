@@ -130,7 +130,8 @@ def _styles() -> dict:
     return {
         "title": ParagraphStyle("t", parent=base["Title"], textColor=colors.HexColor(NAVY),
                                 fontSize=24, alignment=0, spaceAfter=4),
-        "subtitle": ParagraphStyle("st", parent=base["BodyText"], fontSize=14, leading=18),
+        "subtitle": ParagraphStyle("st", parent=base["BodyText"], fontSize=17, leading=22,
+                                   textColor=colors.HexColor(NAVY), spaceBefore=4),
         "h2": ParagraphStyle("h2", parent=base["Heading2"], textColor=colors.HexColor(NAVY),
                              spaceBefore=14, spaceAfter=6),
         "body": ParagraphStyle("b", parent=base["BodyText"], fontSize=10.5, leading=15),
@@ -185,7 +186,8 @@ def build_pdf(target, data: ReportData, compress: bool = True) -> None:
     story = []
 
     story.append(Paragraph("Business report", s["title"]))
-    story.append(Paragraph(f"<b>{escape(data.business_name)}</b>", s["subtitle"]))
+    story.append(Spacer(1, 6))
+    story.append(Paragraph(escape(data.business_name), s["subtitle"]))
     story.append(Paragraph(f"Generated on {data.generated_on:%d %B %Y} (UTC)", s["small"]))
     story.append(Spacer(1, 10))
 

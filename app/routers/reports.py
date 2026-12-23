@@ -9,6 +9,7 @@ from app.database import get_db
 from app.dependencies import get_current_user
 from app.models.user import User
 from app.repositories.report_repository import ReportRepository
+from app.services.activity_log_service import record_event
 from app.services.report_service import NoDataError, ReportService
 
 router = APIRouter(prefix="/reports", tags=["reports"])
@@ -24,6 +25,7 @@ def create_report(
         report = ReportService(db).generate(current_user)
     except NoDataError:
         raise HTTPException(status_code=409, detail="Upload your sales data first.")
+    record_event(db, current_user.user_id, "report_generated", "PDF business report generated")
     return {
         "report_id": str(report.report_id),
         "generated_at": report.generated_at.isoformat(),
