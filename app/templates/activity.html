@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BizPulse - Activity log</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="/static/img/logo.svg" alt="BizPulse" class="brand-logo">
+    <span id="greeting"></span>
+    <a href="/dashboard" class="nav-link">Dashboard</a>
+    <a href="/upload" class="nav-link">Upload data</a>
+    <a href="/forecast-page" class="nav-link">Forecast</a>
+    <a href="/reports-page" class="nav-link">Reports</a>
+    <button type="button" id="logout" class="link-button">Log out</button>
+  </header>
+
+  <main class="page">
+    <section class="panel">
+      <h2>Data activity log</h2>
+      <p>
+        When your data was uploaded, processed or turned into a report.
+        The log never contains your sales figures.
+      </p>
+      <div id="message" class="message" role="alert"></div>
+      <table id="history" class="simple">
+        <thead><tr><th>When (UTC)</th><th>Event</th><th>Details</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/static/js/activity.js"></script>
+</body>
+</html>

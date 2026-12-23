@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 from fastapi import APIRouter
@@ -37,3 +38,9 @@ def forecast_page():
 def reports_page():
     """Screen 7 of the SDD: reports."""
     return FileResponse(TEMPLATES / "reports.html")
+
+
+@router.get("/activity-page")
+def activity_page():
+    """FR-11: the Data Activity Log."""
+    return FileResponse(TEMPLATES / "activity.html")

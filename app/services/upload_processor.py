@@ -9,6 +9,7 @@ from app.database import SessionLocal
 from app.models.etl_run import ETLRun
 from app.models.file_upload import FileUpload
 from app.models.sales_record import SalesRecord
+from app.services.activity_log_service import record_event
 from app.services.etl_pipeline import ETLError, run_file
 from app.services.forecast_service import refresh_forecast
 from app.services.insight_service import refresh_insight
@@ -92,6 +93,7 @@ def process_upload(upload_id: uuid.UUID, dayfirst: bool = False) -> None:
             upload.upload_status = "completed"
             db.commit()  # rows, counters and status are saved together
             should_forecast = len(records) > 0
+            record_event(db, user_id, "data_processed", f"{upload.file_name}: {len(records)} new rows loaded")
 
         except Exception as exc:  # any failure: keep the file, record the reason
             db.rollback()
@@ -106,6 +108,7 @@ def process_upload(upload_id: uuid.UUID, dayfirst: bool = False) -> None:
                 )
             )
             db.commit()
+            record_event(db, user_id, "processing_failed", f"{upload.file_name}: processing failed")
     finally:
         db.close()
 

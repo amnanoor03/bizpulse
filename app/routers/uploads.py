@@ -19,6 +19,7 @@ from app.database import get_db
 from app.dependencies import get_current_user
 from app.models.user import User
 from app.repositories.upload_repository import UploadRepository
+from app.services.activity_log_service import record_event
 from app.services.etl_pipeline import REQUIRED_COLUMNS
 from app.services.upload_processor import process_upload
 
@@ -60,6 +61,7 @@ async def upload_file(
         file_path=str(stored_path),
         size_mb=round(size_mb, 2),
     )
+    record_event(db, current_user.user_id, "file_uploaded", f"File uploaded: {upload.file_name}")
     # dayfirst: the owner says whether 03/04/2026 means 3 April (day first) or 4 March
     background_tasks.add_task(process_upload, upload.upload_id, dayfirst)
     return {"upload_id": str(upload.upload_id), "status": upload.upload_status}
