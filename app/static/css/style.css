@@ -136,3 +136,21 @@ input:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
 @media (max-width: 720px) { .login-shell { flex-direction: column; } .login-brand { width: auto; padding: 24px; } }
 .page a { color: var(--navy); font-weight: 600; }
 .page a:hover { color: var(--amber); }
+/* Show / hide password button */
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 64px; }
+.pw-toggle {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: #0F766E; font-weight: 600;
+  cursor: pointer; padding: 6px 8px; font-size: 14px;
+}
+.pw-toggle:hover { color: #F59E0B; }
+
+/* Profile page buttons */
+.panel form button[type="submit"] {
+  background: #0F766E; color: #fff; border: none; border-radius: 8px;
+  padding: 10px 18px; font-size: 15px; cursor: pointer; margin-top: 12px;
+}
+.panel form button[type="submit"]:hover { background: #0D9488; }
+#delete-form button[type="submit"] { background: #DC2626; }
+#delete-form button[type="submit"]:hover { background: #B91C1C; }
