@@ -4,20 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BizPulse - Sales forecast</title>
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/style.css?v=5">
 </head>
 <body>
-  <header class="topbar">
-    <img src="/static/img/logo.svg" alt="BizPulse" class="brand-logo">
-    <span id="greeting"></span>
-    <a href="/dashboard" class="nav-link">Dashboard</a>
-    <a href="/upload" class="nav-link">Upload data</a>
-    <a href="/forecast-page" class="nav-link">Forecast</a>
-    <a href="/reports-page" class="nav-link">Reports</a>
-    <a href="/activity-page" class="nav-link">Activity log</a>
-    <a href="/profile-page" class="nav-link">Profile</a>
-    <button type="button" id="logout" class="link-button">Log out</button>
-  </header>
+  <header class="topbar" id="shell-top"></header>
 
   <main class="page">
     <h1 class="page-title">Sales forecast: next 30 days</h1>
@@ -40,11 +30,17 @@
     </section>
   </main>
 
+  <script src="/static/js/shell.js"></script>
+  <script src="/static/js/shell-phone.js"></script>
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <script src="/static/js/forecast.js"></script>
-  <script src="/static/js/nav-current.js"></script>
 </body>
 </html>
+
+
+
+
+
 
 
 

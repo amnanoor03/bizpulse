@@ -30,3 +30,7 @@ def test_landing_assets_are_served():
     assert client.get("/static/css/home.css").status_code == 200
     assert client.get("/static/js/home.js").status_code == 200
     assert client.get("/static/img/logo.svg").status_code == 200
+
+
+def test_login_page_links_back_to_home():
+    assert 'href="/home"' in client.get('/').text
