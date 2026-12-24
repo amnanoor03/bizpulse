@@ -167,3 +167,5 @@ input:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
   font-size: 14px;
 }
 .show-password:hover { background: #CCFBF1; }
+
+.topbar a.nav-current { background: #F59E0B; border-color: #F59E0B; color: #1E293B; font-weight: 700; }
