@@ -60,3 +60,10 @@ a{color:inherit}
 @media (max-width:760px){.hero{grid-template-columns:1fr;padding:36px 20px;gap:28px}.section,.cta{padding:40px 20px}.nav-text{display:none}.nav{padding:10px 14px}}
 @media (max-width:460px){.cards{grid-template-columns:1fr}.hero p{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.bars i{animation:none}.js .reveal{opacity:1;transform:none;transition:none}.btn,.card{transition:none}html{scroll-behavior:auto}}
+
+/* hero motion */
+.mock{animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.bars i.f{animation:grow .9s ease-out both,pulse 2.2s ease-in-out 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.mock,.bars i.f{animation:none}}
