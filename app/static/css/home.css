@@ -70,3 +70,13 @@ a{color:inherit}
 
 button.btn{font-family:inherit;cursor:pointer;background:transparent}
 button.btn:disabled{opacity:.75;cursor:wait}
+
+/* hero line and changing word */
+.hero { position: relative; overflow: hidden; }
+.hero > * { position: relative; z-index: 2; }
+.hero .bgline { position: absolute; left: 0; right: 0; bottom: 10px; width: 100%; height: 90px; z-index: 1; opacity: .3; }
+.bgline polyline { stroke-dasharray: 700; stroke-dashoffset: 700; animation: sweep 6s ease-in-out infinite; }
+@keyframes sweep { 0% { stroke-dashoffset: 700; } 60%, 100% { stroke-dashoffset: 0; } }
+#rw { display: inline-block; color: #FCD34D; border-bottom: 3px solid #F59E0B; transition: opacity .3s, transform .3s; }
+#rw.out { opacity: 0; transform: translateY(8px); }
+@media (prefers-reduced-motion: reduce) { .bgline polyline { animation: none; stroke-dashoffset: 0; } }

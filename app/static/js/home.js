@@ -34,3 +34,20 @@
     if (p >= 1) clearInterval(timer);
   }, 30);
 })();
+
+/* changing word in the headline */
+(function () {
+  var rw = document.getElementById("rw");
+  if (!rw) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var words = ["sales", "best products", "busiest days", "growth"];
+  var i = 0;
+  setInterval(function () {
+    rw.classList.add("out");
+    setTimeout(function () {
+      i = (i + 1) % words.length;
+      rw.textContent = words[i];
+      rw.classList.remove("out");
+    }, 300);
+  }, 2400);
+})();
