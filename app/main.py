@@ -26,3 +26,7 @@ def health():
 from app.routers import profile as profile_router
 app.include_router(profile_router.router)
 
+
+from app.routers import demo as demo_router
+app.include_router(demo_router.router)
+

@@ -169,3 +169,7 @@ input:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
 .show-password:hover { background: #CCFBF1; }
 
 .topbar a.nav-current { background: #F59E0B; border-color: #F59E0B; color: #1E293B; font-weight: 700; }
+
+.demo-btn{width:100%;margin-top:10px;padding:10px;border:1.5px solid #0F766E;border-radius:8px;background:#fff;color:#0F766E;font-size:15px;font-weight:600;cursor:pointer}
+.demo-btn:hover{background:#CCFBF1}
+.demo-btn:disabled{opacity:.75;cursor:wait}

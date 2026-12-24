@@ -67,3 +67,6 @@ a{color:inherit}
 .bars i.f{animation:grow .9s ease-out both,pulse 2.2s ease-in-out 1.2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){.mock,.bars i.f{animation:none}}
+
+button.btn{font-family:inherit;cursor:pointer;background:transparent}
+button.btn:disabled{opacity:.75;cursor:wait}
