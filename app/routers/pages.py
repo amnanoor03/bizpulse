@@ -44,3 +44,14 @@ def reports_page():
 def activity_page():
     """FR-11: the Data Activity Log."""
     return FileResponse(TEMPLATES / "activity.html")
+
+@router.get("/home")
+def home_page():
+    """The landing (welcome) page for visitors who are not logged in."""
+    return FileResponse(TEMPLATES / "home.html")
+
+
+@router.get("/privacy")
+def privacy_page():
+    """The Privacy Policy page (SRS PRV-5)."""
+    return FileResponse(TEMPLATES / "privacy.html")
