@@ -38,3 +38,10 @@ def test_event_endpoint_is_public():
 
 def test_home_page_has_the_event_badge():
     assert 'id="event-badge"' in client.get("/home").text
+
+
+def test_dates_after_the_table_are_calculated():
+    import pytest
+    pytest.importorskip("hijridate")
+    e = upcoming_event(date(2029, 1, 1))
+    assert e["name"] == "Ramadan begins" and e["approximate"] and 5 < e["days"] < 40

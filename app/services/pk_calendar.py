@@ -1,4 +1,4 @@
-"""Pakistan calendar flags for the forecast (SRS FR-6).
+﻿"""Pakistan calendar flags for the forecast (SRS FR-6).
 
 The Eid and Ramadan dates are APPROXIMATE. They come from the expected Islamic calendar,
 and Pakistan's moon sighting can move each one by a day. Dates outside 2025-2027 get no
@@ -49,6 +49,8 @@ _FIXED_NAMES = {
 
 def _eid_name(eid: date) -> str:
     """The earlier Eid of a year is Eid ul-Fitr, the later one Eid ul-Adha."""
+    if eid in _EID_LABELS:
+        return _EID_LABELS[eid]
     same_year = sorted(d for d in EID_DAYS if d.year == eid.year)
     return "Eid ul-Fitr" if eid == same_year[0] else "Eid ul-Adha"
 
@@ -88,3 +90,33 @@ def upcoming_event(today: date | None = None) -> dict:
             return _event(end, "Ramadan", today, True, ongoing=True)
     day, name, approximate = coming[0]
     return _event(day, name, today, approximate)
+
+
+
+# ---- Islamic dates after the table (2028 onwards), calculated ----
+# The Umm al-Qura calendar can run a day ahead of Pakistan's moon sighting, so these are
+# approximate too. The table above stays the source for 2025-2027.
+_EID_LABELS: dict = {}
+
+
+def _extend_islamic_dates(first_hijri_year: int = 1449, last_hijri_year: int = 1462) -> None:
+    try:
+        from hijridate import Hijri
+    except ImportError:
+        return  # package not installed: only the table is used
+    for hy in range(first_hijri_year, last_hijri_year + 1):
+        try:
+            ramadan_start = Hijri(hy, 9, 1).to_gregorian()
+            fitr = Hijri(hy, 10, 1).to_gregorian()
+            adha = Hijri(hy, 12, 10).to_gregorian()
+        except (OverflowError, ValueError):
+            continue
+        for day, name in ((fitr, "Eid ul-Fitr"), (adha, "Eid ul-Adha")):
+            if day.year >= 2028 and day not in EID_DAYS:
+                EID_DAYS.append(day)
+                _EID_LABELS[day] = name
+        if ramadan_start.year >= 2028:
+            RAMADAN_PERIODS.append((ramadan_start, fitr - timedelta(days=1)))
+
+
+_extend_islamic_dates()
