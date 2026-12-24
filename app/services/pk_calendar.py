@@ -35,3 +35,56 @@ def is_ramadan(day: date) -> bool:
 
 def is_public_holiday(day: date) -> bool:
     return (day.month, day.day) in FIXED_HOLIDAYS
+
+# ---- The next event, for the badge on the home page ----
+from datetime import datetime, timedelta, timezone
+
+_FIXED_NAMES = {
+    (3, 23): "Pakistan Day",
+    (5, 1): "Labour Day",
+    (8, 14): "Independence Day",
+    (12, 25): "Quaid-e-Azam Day",
+}
+
+
+def _eid_name(eid: date) -> str:
+    """The earlier Eid of a year is Eid ul-Fitr, the later one Eid ul-Adha."""
+    same_year = sorted(d for d in EID_DAYS if d.year == eid.year)
+    return "Eid ul-Fitr" if eid == same_year[0] else "Eid ul-Adha"
+
+
+def pakistan_today() -> date:
+    """Today's date in Pakistan (UTC+5), whatever time zone the server uses."""
+    return datetime.now(timezone(timedelta(hours=5))).date()
+
+
+def _event(day: date, name: str, today: date, approximate: bool, ongoing: bool = False) -> dict:
+    return {
+        "name": name,
+        "date": day.isoformat(),
+        "days": (day - today).days,
+        "ongoing": ongoing,
+        "approximate": approximate,
+    }
+
+
+def upcoming_event(today: date | None = None) -> dict:
+    """Today's event, or Ramadan if it is on, or the nearest event ahead."""
+    today = today or pakistan_today()
+    events = []
+    for year in (today.year, today.year + 1):
+        for (month, day), name in _FIXED_NAMES.items():
+            events.append((date(year, month, day), name, False))
+    for eid in EID_DAYS:
+        events.append((eid, _eid_name(eid), True))
+    for start, _end in RAMADAN_PERIODS:
+        events.append((start, "Ramadan begins", True))
+
+    coming = sorted(e for e in events if e[0] >= today)
+    if coming and coming[0][0] == today:
+        return _event(coming[0][0], coming[0][1], today, coming[0][2])
+    for start, end in RAMADAN_PERIODS:
+        if start <= today <= end:
+            return _event(end, "Ramadan", today, True, ongoing=True)
+    day, name, approximate = coming[0]
+    return _event(day, name, today, approximate)

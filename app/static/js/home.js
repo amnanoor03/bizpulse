@@ -51,3 +51,25 @@
     }, 300);
   }, 2400);
 })();
+
+/* event badge: the next Pakistani event, read from the calendar */
+(function () {
+  var chip = document.getElementById("event-badge");
+  if (!chip) return;
+  fetch("/calendar/next")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (e) {
+      if (!e) return;
+      var text;
+      if (e.ongoing) text = e.name + " is on, " + (e.days === 0 ? "last day today" : e.days + " days left");
+      else if (e.days === 0) text = "Today: " + e.name;
+      else if (e.days === 1) text = e.name + " tomorrow";
+      else text = e.name + " in " + e.days + " days";
+      chip.textContent = text;
+      if (e.approximate) chip.title = "Islamic dates can move by a day with moon sighting";
+      chip.classList.toggle("today", e.days === 0 && !e.ongoing);
+      chip.classList.toggle("ongoing", !!e.ongoing);
+      chip.hidden = false;
+    })
+    .catch(function () {});
+})();
