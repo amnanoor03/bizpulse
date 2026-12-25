@@ -268,3 +268,6 @@ input:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
   .voice { padding: 0 8px; }
   .voice-status { position: fixed; left: 10px; right: 10px; bottom: 76px; max-width: none; z-index: 40; background: #fff; color: #1E293B; padding: 8px 12px; border-radius: 8px; border: 1px solid #CBD5E1; white-space: normal; }
 }
+
+.voice-stop { background: #DC2626; color: #fff; border: 0; border-radius: 6px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
+.voice-stop[hidden] { display: none; }

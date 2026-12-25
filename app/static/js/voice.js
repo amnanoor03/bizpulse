@@ -36,6 +36,7 @@
   var status = wrap.querySelector(".voice-status");
   lang.value = STORE.getItem("bp_voice_lang") || "en-US";
 
+  window.bizStopSpeaking = stopSpeaking;
   var rec = new Recognition();
   rec.continuous = true;
   rec.interimResults = true;
@@ -248,3 +249,24 @@
 
 
 
+
+
+(function () {
+  var wrap = document.querySelector(".voice");
+  if (!wrap || !("speechSynthesis" in window)) return;
+  var stop = document.createElement("button");
+  stop.type = "button";
+  stop.className = "voice-stop";
+  stop.textContent = "Stop";
+  stop.hidden = true;
+  wrap.appendChild(stop);
+  function halt() {
+    if (window.bizStopSpeaking) window.bizStopSpeaking();
+    else window.speechSynthesis.cancel();
+  }
+  stop.addEventListener("click", halt);
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") halt();
+  });
+  setInterval(function () { stop.hidden = !window.speechSynthesis.speaking; }, 250);
+})();
