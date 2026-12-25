@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BizPulse - Dashboard</title>
-  <link rel="stylesheet" href="/static/css/style.css?v=5">
+  <link rel="stylesheet" href="/static/css/style.css?v=6">
 </head>
 <body>
   <header class="topbar" id="shell-top"></header>
@@ -29,6 +29,10 @@
         <div class="kpi"><span class="kpi-label">Average order value</span><strong id="kpi-avg">-</strong></div>
       </div>
 
+      <div class="panel alerts" id="alerts" hidden>
+        <h2>Alerts</h2>
+        <ul id="alert-list"></ul>
+      </div>
       <div class="panel insight">
         <h2>Business insight</h2>
         <p id="insight-text">Loading...</p>
@@ -46,9 +50,10 @@
   <script src="/static/js/shell.js"></script>
   <script src="/static/js/shell-phone.js"></script>
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-  <script src="/static/js/dashboard.js?v=2"></script>
+  <script src="/static/js/dashboard.js?v=3"></script>
 </body>
 </html>
+
 
 
 

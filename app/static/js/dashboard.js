@@ -106,6 +106,26 @@ async function loadInsight() {
     insight.generated_at.replace("T", " ").slice(0, 16) + " UTC.";
 }
 
+async function loadAlerts() {
+  const panel = document.getElementById("alerts");
+  const list = document.getElementById("alert-list");
+  const data = await getJson("/dashboard/alerts");
+  list.replaceChildren();
+  const items = data.alerts || [];
+  if (items.length === 0) {
+    const li = document.createElement("li");
+    li.className = "alert-ok";
+    li.textContent = "No unusual sales days found in the last 30 days of your data.";
+    list.appendChild(li);
+  }
+  for (const a of items) {
+    const li = document.createElement("li");
+    li.className = "alert-" + a.kind;
+    li.textContent = a.text; // textContent, never innerHTML
+    list.appendChild(li);
+  }
+  panel.hidden = false;
+}
 async function load() {
   messageBox.className = "message";
   const query = currentQuery();
@@ -123,6 +143,7 @@ async function load() {
   showKpis(kpis);
   showCharts(charts);
   loadInsight().catch(() => {});
+  loadAlerts().catch(() => {});
 }
 
 async function init() {
@@ -167,3 +188,4 @@ document.getElementById("insight-refresh").addEventListener("click", async () =>
 init().catch((error) => {
   if (error.message !== "not signed in") showMessage("Could not load the dashboard.", true);
 });
+

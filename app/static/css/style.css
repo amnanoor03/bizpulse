@@ -247,3 +247,10 @@ input:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
   .login-brand svg polyline { animation: none; stroke-dashoffset: 0; }
   .login-brand svg path { animation: none; opacity: 1; }
 }
+
+/* Alerts box */
+.alerts ul { margin: 0; padding: 0; list-style: none; }
+.alerts li { margin: 6px 0; padding: 8px 12px; border-radius: 8px; font-size: 14px; }
+.alerts li.alert-drop { background: #FEE2E2; color: #991B1B; border-left: 4px solid #DC2626; }
+.alerts li.alert-spike { background: #FEF3C7; color: #92400E; border-left: 4px solid #F59E0B; }
+.alerts li.alert-ok { background: #D1FAE5; color: #065F46; border-left: 4px solid #059669; }
