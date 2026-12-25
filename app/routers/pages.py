@@ -55,3 +55,9 @@ def home_page():
 def privacy_page():
     """The Privacy Policy page (SRS PRV-5)."""
     return FileResponse(TEMPLATES / "privacy.html")
+
+
+@router.get("/admin-page")
+def admin_page():
+    """FR-12: the admin panel page (the data behind it is protected by role)."""
+    return FileResponse(TEMPLATES / "admin.html")

@@ -34,3 +34,7 @@ app.include_router(demo_router.router)
 from app.routers import calendar_info as calendar_router
 app.include_router(calendar_router.router)
 
+
+from app.routers import admin as admin_router
+app.include_router(admin_router.router)
+

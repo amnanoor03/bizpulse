@@ -9,6 +9,7 @@ const EVENT_LABELS = {
   password_changed: "Password changed",
   data_exported: "Data exported",
   data_replaced: "Data replaced",
+  account_status: "Account status changed",
   insight_refreshed: "Insight refreshed",
 };
 
@@ -61,4 +62,5 @@ async function init() {
 init().catch((error) => {
   if (error.message !== "not signed in") showMessage("Could not load the activity log.", "error");
 });
+
 

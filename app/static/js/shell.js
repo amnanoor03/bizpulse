@@ -69,3 +69,32 @@
   var menu = document.querySelector(".sidebar nav"); menu.insertBefore(link, menu.firstChild);
 })();
 
+
+/* Admin link, only for administrators */
+(function () {
+  var S = window.BizShell;
+  if (!S) return;
+  fetch("/account/me")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (me) {
+      if (!me || me.role !== "admin") return;
+      var current = S.here === "/admin-page";
+      var nav = document.querySelector(".sidebar nav");
+      if (nav) {
+        var a = document.createElement("a");
+        a.href = "/admin-page";
+        a.className = "side-link" + (current ? " nav-current" : "");
+        a.innerHTML = S.icon("user") + "Admin";
+        nav.appendChild(a);
+      }
+      var out = document.getElementById("sheet-out");
+      if (out) {
+        var l = document.createElement("a");
+        l.href = "/admin-page";
+        l.className = "sheet-link";
+        l.innerHTML = S.icon("user") + "Admin";
+        out.parentNode.insertBefore(l, out);
+      }
+    })
+    .catch(function () {});
+})();
