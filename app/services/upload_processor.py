@@ -42,6 +42,7 @@ def process_upload(upload_id: uuid.UUID, dayfirst: bool = False, replace: bool =
         try:
             result = run_file(Path(upload.file_path), dayfirst=dayfirst)
             df = result.data
+            upload.column_mapping = result.column_matches or None
             if replace:  # start fresh: old rows, forecast and insight go in the same transaction
                 run_ids = select(ForecastRun.run_id).where(ForecastRun.user_id == upload.user_id)
                 db.execute(delete(Forecast).where(Forecast.run_id.in_(run_ids)))
@@ -126,3 +127,4 @@ def process_upload(upload_id: uuid.UUID, dayfirst: bool = False, replace: bool =
     if should_forecast and user_id is not None:
         refresh_forecast(user_id)
         refresh_insight(user_id, upload_id)
+

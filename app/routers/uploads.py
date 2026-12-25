@@ -94,6 +94,7 @@ def upload_status(
     body = {
         "upload_id": str(upload.upload_id),
         "file_name": upload.file_name,
+        "column_mapping": upload.column_mapping,
         "status": upload.upload_status,
     }
     run = repo.get_etl_run(upload.upload_id)
@@ -126,3 +127,4 @@ def list_uploads(
         }
         for u in uploads
     ]
+

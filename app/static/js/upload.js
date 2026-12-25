@@ -62,6 +62,10 @@ function showResult(body) {
     ["Totals that did not match quantity x price (kept, flagged)", etl.revenue_mismatches],
     ["Time (seconds)", etl.duration_s],
   ];
+  const matched = body.column_mapping || {};
+  for (const field of Object.keys(matched)) {
+    items.push(["Matched column for " + field, matched[field]]);
+  }
   for (const [label, value] of items) {
     const li = document.createElement("li");
     li.textContent = label + ": " + value;
@@ -159,3 +163,4 @@ async function init() {
 }
 
 init().catch(() => {});
+

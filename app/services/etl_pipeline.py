@@ -1,7 +1,9 @@
-from dataclasses import dataclass
+﻿from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
+
+from app.services.column_matcher import apply_mapping, match_columns
 
 REQUIRED_COLUMNS = ["Date", "Product Name", "Quantity Sold", "Unit Price", "Total Revenue"]
 
@@ -20,6 +22,7 @@ class ETLResult:
     duplicates_removed: int
     rows_rejected: int  # bad date, or negative / non-numeric quantity or price
     revenue_mismatches: int  # uploaded total differs from quantity x price by > 1%
+    column_matches: dict | None = None  # uploaded column used for each renamed field
 
 
 def extract(file_path: Path) -> pd.DataFrame:
@@ -37,7 +40,9 @@ def extract(file_path: Path) -> pd.DataFrame:
 
 def transform(df: pd.DataFrame, dayfirst: bool = False) -> ETLResult:
     """Clean the table according to SRS FR-4."""
-    missing = [c for c in REQUIRED_COLUMNS if c not in df.columns]
+    mapping = match_columns(df)  # raises ETLError when a needed column cannot be found
+    df, column_matches = apply_mapping(df, mapping)
+    missing = []
     if missing:
         raise ETLError("Missing columns: " + ", ".join(missing))
 
@@ -79,6 +84,7 @@ def transform(df: pd.DataFrame, dayfirst: bool = False) -> ETLResult:
         duplicates_removed=duplicates_removed,
         rows_rejected=rows_rejected,
         revenue_mismatches=revenue_mismatches,
+        column_matches=column_matches,
     )
 
 
