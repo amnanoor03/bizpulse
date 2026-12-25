@@ -1,4 +1,4 @@
-const messageBox = document.getElementById("message");
+﻿const messageBox = document.getElementById("message");
 const resultBox = document.getElementById("result");
 const fileInput = document.getElementById("file");
 const uploadButton = document.getElementById("upload");
@@ -108,6 +108,10 @@ uploadButton.addEventListener("click", async () => {
     return;
   }
 
+  if (document.getElementById("replace").checked &&
+      !window.confirm("This will delete your current sales data, forecast and insight, and replace them with this file. Continue?")) {
+    return;
+  }
   uploadButton.disabled = true;
   resultBox.hidden = true;
   showMessage("Uploading...", "ok");
@@ -115,6 +119,7 @@ uploadButton.addEventListener("click", async () => {
     const form = new FormData();
     form.append("file", file);
     form.append("dayfirst", document.getElementById("dayfirst").checked ? "true" : "false");
+    form.append("replace", document.getElementById("replace").checked ? "true" : "false");
     const response = await fetch("/uploads", { method: "POST", body: form });
     if (response.status === 401) {
       window.location.href = "/";

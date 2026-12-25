@@ -1,4 +1,4 @@
-import uuid
+﻿import uuid
 from decimal import Decimal
 from pathlib import Path
 
@@ -34,6 +34,7 @@ async def upload_file(
     file: UploadFile,
     background_tasks: BackgroundTasks,
     dayfirst: bool = Form(False),
+    replace: bool = Form(False),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -63,7 +64,7 @@ async def upload_file(
     )
     record_event(db, current_user.user_id, "file_uploaded", f"File uploaded: {upload.file_name}")
     # dayfirst: the owner says whether 03/04/2026 means 3 April (day first) or 4 March
-    background_tasks.add_task(process_upload, upload.upload_id, dayfirst)
+    background_tasks.add_task(process_upload, upload.upload_id, dayfirst, replace)
     return {"upload_id": str(upload.upload_id), "status": upload.upload_status}
 
 

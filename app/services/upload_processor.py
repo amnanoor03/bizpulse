@@ -1,12 +1,14 @@
-import time
+﻿import time
 import uuid
 from decimal import Decimal
 from pathlib import Path
 
-from sqlalchemy import insert, select
+from sqlalchemy import delete, insert, select
 
 from app.database import SessionLocal
+from app.models.ai_insight import AIInsight
 from app.models.etl_run import ETLRun
+from app.models.forecast import Forecast, ForecastRun
 from app.models.file_upload import FileUpload
 from app.models.sales_record import SalesRecord
 from app.services.activity_log_service import record_event
@@ -19,7 +21,7 @@ def _price(value) -> Decimal:
     return Decimal(str(round(float(value), 2)))
 
 
-def process_upload(upload_id: uuid.UUID, dayfirst: bool = False) -> None:
+def process_upload(upload_id: uuid.UUID, dayfirst: bool = False, replace: bool = False) -> None:
     """Clean one uploaded file and load it into sales_data (SRS FR-4).
 
     Runs after the upload response was sent, with its own database session.
@@ -40,6 +42,12 @@ def process_upload(upload_id: uuid.UUID, dayfirst: bool = False) -> None:
         try:
             result = run_file(Path(upload.file_path), dayfirst=dayfirst)
             df = result.data
+            if replace:  # start fresh: old rows, forecast and insight go in the same transaction
+                run_ids = select(ForecastRun.run_id).where(ForecastRun.user_id == upload.user_id)
+                db.execute(delete(Forecast).where(Forecast.run_id.in_(run_ids)))
+                db.execute(delete(ForecastRun).where(ForecastRun.user_id == upload.user_id))
+                db.execute(delete(AIInsight).where(AIInsight.user_id == upload.user_id))
+                db.execute(delete(SalesRecord).where(SalesRecord.user_id == upload.user_id))
 
             # Skip rows this user already has (same date, product, quantity, price)
             existing: set = set()
@@ -94,6 +102,8 @@ def process_upload(upload_id: uuid.UUID, dayfirst: bool = False) -> None:
             db.commit()  # rows, counters and status are saved together
             should_forecast = len(records) > 0
             record_event(db, user_id, "data_processed", f"{upload.file_name}: {len(records)} new rows loaded")
+            if replace:
+                record_event(db, user_id, "data_replaced", "Previous sales data replaced")
 
         except Exception as exc:  # any failure: keep the file, record the reason
             db.rollback()
