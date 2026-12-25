@@ -1,4 +1,4 @@
-const messageBox = document.getElementById("message");
+﻿const messageBox = document.getElementById("message");
 const content = document.getElementById("content");
 
 function showMessage(text, isError) {
@@ -72,7 +72,7 @@ function showCharts(c) {
       orientation: "h",
       marker: { color: "#0F766E" },
     }],
-    { margin: { t: 10, r: 10, b: 40, l: 130 }, xaxis: { title: "PKR" } },
+    { margin: { t: 10, r: 10, b: 40, l: 20 }, xaxis: { title: "PKR" }, yaxis: { automargin: true } },
     config
   );
 
@@ -149,7 +149,13 @@ document.getElementById("insight-refresh").addEventListener("click", async () =>
   button.disabled = true;
   document.getElementById("insight-text").textContent = "Updating (a few seconds)...";
   try {
-    await fetch("/insights/refresh", { method: "POST" });
+    const response = await fetch("/insights/refresh", { method: "POST" });
+    if (response.status === 429) {
+      const data = await response.json().catch(() => ({}));
+      await loadInsight();
+      document.getElementById("insight-meta").textContent = data.detail || "You can refresh the insight 3 times a day.";
+      return;
+    }
     await loadInsight();
   } catch (error) {
     document.getElementById("insight-text").textContent = "Could not update the insight.";
