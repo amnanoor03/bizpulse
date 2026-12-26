@@ -115,8 +115,8 @@
       if (n >= parts.length) { speaking = false; quietUntil = Date.now() + 500; return; }
       var u = new SpeechSynthesisUtterance(parts[n++].trim());
       u.lang = "en-US";
-      u.onend = next;
-      u.onerror = next;
+      var fired = false; var go = function () { if (fired) return; fired = true; clearTimeout(u.tm); next(); }; u.tm = setTimeout(go, 1500 + parts[n - 1].length * 70); u.onend = go;
+      u.onerror = go;
       window.speechSynthesis.speak(u);
     }
     next();
