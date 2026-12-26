@@ -1,4 +1,4 @@
-﻿from fastapi.testclient import TestClient
+from fastapi.testclient import TestClient
 
 from app.main import app
 
@@ -36,7 +36,7 @@ def test_voice_can_be_interrupted_while_it_speaks():
 
 
 def test_voice_says_what_it_is_opening():
-    assert 'show("Opening "' in client.get("/static/js/voice.js").text
+    assert 'say("Opening the "' in client.get("/static/js/voice.js").text
 
 
 def test_voice_understands_revenue_and_misheard_insight():
