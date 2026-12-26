@@ -108,7 +108,7 @@
     var id = ++current;
     lastSpoken = text.toLowerCase();
     var parts = text.split(/(?<=[.!?])\s+/).filter(Boolean); if (!parts.length) parts = [text];
-    var n = 0;
+    var n = 0; clearTimeout(window.bpWd); window.bpWd = setTimeout(function () { if (id === current) { speaking = false; quietUntil = Date.now() + 300; } }, Math.min(30000, 2500 + text.length * 80));
     speaking = true;
     function next() {
       if (id !== current) return;
@@ -213,9 +213,9 @@
       if (button) { button.click(); say("Refreshing your insight."); } else { say("Open the dashboard first."); }
       return;
     }
-    if (has(said, ["insight", "advice", "inside", "in sight", "business"])) {
+    if (has(said, ["full insight", "full advice", "read all", "say more", "more detail"])) { getJson("/insights/latest").then(function (i) { if (!i.has_insight) { say(i.message); return; } return getJson("/dashboard/kpis").then(function (k) { var sp = []; if (k.growth_rate === null) { sp.push("There is not enough data for a monthly trend yet."); } else { sp.push("Your revenue " + (k.growth_rate >= 0 ? "grew " : "fell ") + Math.abs(k.growth_rate) + " percent in the latest full month."); } if (k.top_product) { sp.push("Your best seller is " + k.top_product.name + "."); } sp.push(k.growth_rate !== null && k.growth_rate < 0 ? "To recover, run an offer on your slowest weekdays and invite regular customers back." : "Keep it well stocked and try a small offer on your slowest weekday."); if (has(said, ["full insight", "full advice", "read all", "say more", "more detail"])) { say(i.text); return; } sp.push("Say full insight to hear everything."); say(sp.join(" ")); }); }).catch(function (error) { if (error.message !== "auth") say("Sorry, I could not get that."); }); return; } if (has(said, ["insight", "advice", "inside", "in sight", "business"])) {
       getJson("/insights/latest")
-        .then(function (i) { say(i.has_insight ? i.text : i.message); })
+        .then(function (i) { if (!i.has_insight) { say(i.message); return; } return getJson("/dashboard/kpis").then(function (k) { var sp = []; if (k.growth_rate === null) { sp.push("There is not enough data for a monthly trend yet."); } else { sp.push("Your revenue " + (k.growth_rate >= 0 ? "grew " : "fell ") + Math.abs(k.growth_rate) + " percent in the latest full month."); } if (k.top_product) { sp.push("Your best seller is " + k.top_product.name + "."); } sp.push(k.growth_rate !== null && k.growth_rate < 0 ? "To recover, run an offer on your slowest weekdays and invite regular customers back." : "Keep it well stocked and try a small offer on your slowest weekday."); if (has(said, ["full insight", "full advice", "read all", "say more", "more detail"])) { say(i.text); return; } sp.push("Say full insight to hear everything."); say(sp.join(" ")); }); })
         .catch(function (error) { if (error.message !== "auth") say("Sorry, I could not get that."); });
       return;
     }
