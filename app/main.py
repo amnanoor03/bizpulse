@@ -38,3 +38,7 @@ app.include_router(calendar_router.router)
 from app.routers import admin as admin_router
 app.include_router(admin_router.router)
 
+
+from app.routers import password_reset as reset_router
+app.include_router(reset_router.router)
+

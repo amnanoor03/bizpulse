@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BizPulse - Choose a new password</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=12">
+</head>
+<body class="center-page">
+  <main class="card">
+    <h1>Choose a new password</h1>
+    <p class="form-sub">Use at least 8 characters, with at least one number.</p>
+    <div id="message" class="message" role="alert"></div>
+    <form id="reset-form">
+      <label for="new_password">New password</label>
+      <input id="new_password" type="password" required minlength="8" autocomplete="new-password">
+      <label for="confirm_password">Confirm password</label>
+      <input id="confirm_password" type="password" required autocomplete="new-password">
+      <button type="submit" class="primary">Change password</button>
+    </form>
+    <p id="to-login" hidden><a href="/" class="back-home">Go to log in</a></p>
+  </main>
+  <script src="/static/js/reset.js"></script>
+  <script src="/static/js/password-toggle.js"></script>
+</body>
+</html>
+
+

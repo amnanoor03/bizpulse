@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -16,6 +16,10 @@ class Settings(BaseSettings):
     app_env: str = "development"
     cookie_secure: bool = False  # set to true on a host that serves HTTPS (SRS SEC-6)
     auto_verify_accounts: bool = True  # there is no email service yet
+    brevo_api_key: str = ""
+    mail_sender_email: str = ""
+    mail_sender_name: str = "BizPulse"
+    app_base_url: str = ""
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

@@ -61,3 +61,15 @@ def privacy_page():
 def admin_page():
     """FR-12: the admin panel page (the data behind it is protected by role)."""
     return FileResponse(TEMPLATES / "admin.html")
+
+
+@router.get("/forgot-password")
+def forgot_page():
+    """FR-9: ask for a password reset link."""
+    return FileResponse(TEMPLATES / "forgot.html")
+
+
+@router.get("/reset-password")
+def reset_page():
+    """FR-9: choose a new password (the token comes in the link)."""
+    return FileResponse(TEMPLATES / "reset.html")

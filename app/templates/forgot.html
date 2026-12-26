@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BizPulse - Forgot password</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=12">
+</head>
+<body class="center-page">
+  <main class="card">
+    <a href="/" class="back-home">&larr; Back to log in</a>
+    <h1>Forgot password?</h1>
+    <p class="form-sub">Enter your email and we will send you a link to choose a new password.</p>
+    <div id="message" class="message" role="alert"></div>
+    <form id="forgot-form">
+      <label for="email">Email</label>
+      <input id="email" type="email" required autocomplete="email">
+      <button type="submit" class="primary">Send reset link</button>
+    </form>
+    <p><small>The email may take a minute, and it may land in your spam folder.</small></p>
+  </main>
+  <script src="/static/js/forgot.js"></script>
+</body>
+</html>
+
+
