@@ -107,7 +107,7 @@
     window.speechSynthesis.cancel();
     var id = ++current;
     lastSpoken = text.toLowerCase();
-    var parts = text.match(/[^.!?]+[.!?]*/g) || [text];
+    var parts = text.split(/(?<=[.!?])\s+/).filter(Boolean); if (!parts.length) parts = [text];
     var n = 0;
     speaking = true;
     function next() {
@@ -257,7 +257,7 @@
   var interimTimer = null;
   var actedText = "";
   var actedAt = 0;
-  function isRouteLike(low) {
+  function isRouteLike(low) { return false;
     var s = low.trim();
     if (!s || s.split(" ").length > 3) return false;
     for (var k = 0; k < ROUTES.length; k++) { if (has(s, ROUTES[k][1])) return true; }
@@ -270,7 +270,7 @@
       actedText = h.toLowerCase().trim();
       actedAt = Date.now();
       handle(h);
-    }, 600);
+    }, 1100);
   }
   rec.onstart = function () { recognizing = true; };
   rec.onend = function () {
@@ -298,6 +298,14 @@
     }
   };
 
+  var stuckTicks = 0;
+  setInterval(function () {
+    if (speaking && "speechSynthesis" in window && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+      stuckTicks++;
+      if (stuckTicks >= 2) { speaking = false; quietUntil = Date.now() + 300; stuckTicks = 0; }
+    } else { stuckTicks = 0; }
+    if (handsFree && !recognizing) startListening();
+  }, 1000);
   if (STORE.getItem("bp_voice") === "1") turnOn();
 })();
 
