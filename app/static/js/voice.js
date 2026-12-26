@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   var top = document.getElementById("shell-top");
   if (!Recognition || !top) return;
@@ -13,7 +13,7 @@
     ["/activity-page", ["activity", "ایکٹیویٹی"]],
     ["/profile-page", ["profile", "account", "پروفائل", "प्रोफाइल"]]
   ];
-  var HELP = "You can ask about your revenue, best product, growth, alerts or insight, or say a page name. To switch me off, tap the red microphone button.";
+  var HELP = "You can ask about your revenue, best product, growth, alerts, insight, forecast accuracy, expected revenue, your uploaded file, or how to earn more, or say a page name. To switch me off, tap the red microphone button.";
   var MIC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/></svg>';
 
   var handsFree = false;
@@ -94,7 +94,7 @@
     var done = function () {
       if (id !== current) return;
       speaking = false;
-      quietUntil = Date.now() + 1200;
+      quietUntil = Date.now() + 500;
     };
     u.onend = done;
     u.onerror = done;
@@ -112,7 +112,7 @@
     speaking = true;
     function next() {
       if (id !== current) return;
-      if (n >= parts.length) { speaking = false; quietUntil = Date.now() + 1200; return; }
+      if (n >= parts.length) { speaking = false; quietUntil = Date.now() + 500; return; }
       var u = new SpeechSynthesisUtterance(parts[n++].trim());
       u.lang = "en-US";
       u.onend = next;
@@ -172,6 +172,42 @@
       fetch("/auth/logout", { method: "POST" }).then(function () { window.location.href = "/"; });
       return;
     }
+    if (has(said, ["accuracy", "accurate", "how good is the forecast"])) {
+      getJson("/forecast").then(function (f) {
+        if (!f.has_forecast) { say(f.message); return; }
+        say("Your forecast was " + f.accuracy + " percent accurate in testing." + (f.baseline_accuracy === null ? "" : " The simple baseline scored " + f.baseline_accuracy + " percent."));
+      }).catch(function (error) { if (error.message !== "auth") say("Sorry, I could not get that."); });
+      return;
+    }
+    if (has(said, ["expected revenue", "next month", "next 30", "will i earn", "will i make"]) || has(said, ["forecast revenue", "forecast total", "what is the forecast", "what is my forecast"])) {
+      getJson("/forecast").then(function (f) {
+        if (!f.has_forecast) { say(f.message); return; }
+        var day = new Date(f.peak_day.date).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+        say("Expected revenue for the next 30 days is " + pkr(f.forecast_total) + ". The busiest day should be " + day + ", at about " + pkr(f.peak_day.revenue) + ".");
+      }).catch(function (error) { if (error.message !== "auth") say("Sorry, I could not get that."); });
+      return;
+    }
+    if (has(said, ["which file", "what file", "what did i upload", "uploaded file", "last file", "my files", "what we uploaded"])) {
+      getJson("/uploads").then(function (u) {
+        if (!u.length) { say("You have not uploaded any file yet."); return; }
+        say("Your latest file is " + u[0].file_name.replace(/_/g, " ") + ", uploaded on " + u[0].uploaded_at.slice(0, 10) + ". You have " + u.length + (u.length === 1 ? " upload" : " uploads") + " in total.");
+      }).catch(function (error) { if (error.message !== "auth") say("Sorry, I could not get that."); });
+      return;
+    }
+    if (has(said, ["more profit", "more sales", "earn more", "increase sales", "improve sales", "recover", "less profit", "lost money", "loss", "what can i do", "what should i do", "how can i grow"])) {
+      Promise.all([getJson("/dashboard/kpis"), getJson("/dashboard/alerts")]).then(function (r) {
+        var k = r[0], a = r[1];
+        if (!k.has_data) { say("Upload your sales file first, then I can advise you."); return; }
+        var best = k.top_product.name;
+        var extra = a.alerts.length ? " I also found " + a.alerts.length + " unusual sales days, so please check the alerts." : "";
+        var tip;
+        if (k.growth_rate === null) { tip = "I need at least two full months of data to judge your trend. Keep " + best + " well stocked, it is your best seller."; }
+        else if (k.growth_rate < 0) { tip = "Your revenue fell " + Math.abs(k.growth_rate) + " percent in the latest full month. To recover, run an offer on your slowest weekdays, keep " + best + " well stocked because it is your best seller, and invite regular customers back."; }
+        else { tip = "Your revenue grew " + k.growth_rate + " percent in the latest full month. Keep " + best + " well stocked, and try a small offer on your slowest weekday to grow further."; }
+        say(tip + extra + " This advice comes from your own numbers and simple rules.");
+      }).catch(function (error) { if (error.message !== "auth") say("Sorry, I could not get that."); });
+      return;
+    }
     if (has(said, ["refresh"]) && has(said, ["insight", "advice", "inside", "in sight", "business"])) {
       var button = document.getElementById("insight-refresh");
       if (button) { button.click(); say("Refreshing your insight."); } else { say("Open the dashboard first."); }
@@ -203,7 +239,7 @@
     if (has(said, ["help", "what can you do"])) { say(HELP); return; }
     for (var i = 0; i < ROUTES.length; i++) {
       if (has(said, ROUTES[i][1])) {
-        show("Opening " + ROUTES[i][1][0]); if (window.location.pathname !== ROUTES[i][0]) window.location.href = ROUTES[i][0];
+        var pn = ROUTES[i][1][0].replace(" page", ""); if (window.location.pathname === ROUTES[i][0]) { say("You are already on the " + pn + " page."); } else { say("Opening the " + pn + " page."); (function (to) { setTimeout(function () { window.location.href = to; }, 2400); })(ROUTES[i][0]); }
         return;
       }
     }
@@ -218,6 +254,24 @@
     STORE.setItem("bp_voice_lang", lang.value);
     if (handsFree) { try { rec.abort(); } catch (error) {} }
   });
+  var interimTimer = null;
+  var actedText = "";
+  var actedAt = 0;
+  function isRouteLike(low) {
+    var s = low.trim();
+    if (!s || s.split(" ").length > 3) return false;
+    for (var k = 0; k < ROUTES.length; k++) { if (has(s, ROUTES[k][1])) return true; }
+    return false;
+  }
+  function queueInterim(h) {
+    clearTimeout(interimTimer);
+    interimTimer = setTimeout(function () {
+      if (speaking || Date.now() < quietUntil) return;
+      actedText = h.toLowerCase().trim();
+      actedAt = Date.now();
+      handle(h);
+    }, 600);
+  }
   rec.onstart = function () { recognizing = true; };
   rec.onend = function () {
     recognizing = false;
@@ -229,8 +283,8 @@
       var low = heard.toLowerCase();
       if (isTurnOff(low) || isStop(low)) {
         if (Date.now() - lastStopAt > 1500) { lastStopAt = Date.now(); handle(heard); }
-      } else if (event.results[i].isFinal) {
-        handle(heard);
+      } else if (!event.results[i].isFinal) { if (isRouteLike(low)) { queueInterim(heard); } } else if (event.results[i].isFinal) {
+        clearTimeout(interimTimer); if (actedText && Date.now() - actedAt < 3000 && (low.indexOf(actedText) !== -1 || actedText.indexOf(low.trim()) !== -1)) { actedText = ""; } else { handle(heard); }
       }
     }
   };
